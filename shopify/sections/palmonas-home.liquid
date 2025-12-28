@@ -1,0 +1,1058 @@
+{%- liquid
+  assign announcement_blocks = section.blocks | where: 'type', 'announcement'
+  assign hero_stats = section.blocks | where: 'type', 'hero_stat'
+  assign marquee_items = section.blocks | where: 'type', 'marquee_item'
+  assign product_cards = section.blocks | where: 'type', 'product_card'
+  assign fine_bullets = section.blocks | where: 'type', 'fine_bullet'
+  assign curation_bullets = section.blocks | where: 'type', 'curation_bullet'
+  assign journal_articles = section.blocks | where: 'type', 'journal_article'
+  assign gifting_services = section.blocks | where: 'type', 'gifting_service'
+  assign faq_items = section.blocks | where: 'type', 'faq'
+-%}
+
+<div id="palmonas-home-{{ section.id }}">
+  {% if announcement_blocks.size > 0 %}
+    <div class="announcement-bar">
+      {% for block in announcement_blocks %}
+        <p {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <header class="site-header">
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" data-palmonas-nav-toggle>
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <a class="logo" href="{{ routes.root_url }}">{{ section.settings.logo_text }}</a>
+    <nav class="primary-nav" data-palmonas-nav>
+      {% if section.settings.header_menu != blank %}
+        {% for link in section.settings.header_menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        {% for link in linklists.main-menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      {% endif %}
+    </nav>
+    <div class="nav-icons">
+      <button aria-label="Search" class="icon-button" type="button">🔍</button>
+      <button aria-label="Wishlist" class="icon-button" type="button">♡</button>
+      <a aria-label="Cart" class="cart-button" href="{{ routes.cart_url }}">
+        {{ 'general.cart.title' | t }}
+        <span>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero palmonas-section" id="arrivals">
+      <div class="hero__content">
+        <p class="eyebrow">{{ section.settings.hero_eyebrow }}</p>
+        <h1>{{ section.settings.hero_title }}</h1>
+        <p>{{ section.settings.hero_description }}</p>
+        <div class="hero__ctas">
+          {% if section.settings.hero_primary_label != blank %}
+            <a class="btn primary" href="{{ section.settings.hero_primary_link }}">{{ section.settings.hero_primary_label }}</a>
+          {% endif %}
+          {% if section.settings.hero_secondary_label != blank %}
+            <a class="btn ghost" href="{{ section.settings.hero_secondary_link }}">{{ section.settings.hero_secondary_label }}</a>
+          {% endif %}
+        </div>
+        {% if hero_stats.size > 0 %}
+          <div class="hero__stats">
+            {% for block in hero_stats %}
+              <div {{ block.shopify_attributes }}>
+                <span>{{ block.settings.value }}</span>
+                <p>{{ block.settings.label }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      <div class="hero__visual">
+        {% if section.settings.hero_image != blank %}
+          <img src="{{ section.settings.hero_image | image_url: width: 1200 }}" alt="{{ section.settings.hero_image.alt | default: section.settings.hero_title }}">
+        {% endif %}
+        <div class="hero__badge">
+          <p>{{ section.settings.hero_badge_tag }}</p>
+          <strong>{{ section.settings.hero_badge_title }}</strong>
+          <span>{{ section.settings.hero_badge_copy }}</span>
+        </div>
+      </div>
+    </section>
+
+    {% if marquee_items.size > 0 %}
+      <section class="marquee" aria-label="Highlights marquee">
+        <div class="marquee__track">
+          {% for block in marquee_items %}
+            <span {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+          {% endfor %}
+          {% for block in marquee_items %}
+            <span aria-hidden="true">{{ block.settings.text }}</span>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if product_cards.size > 0 %}
+      <section class="top-styles palmonas-section" id="top-styles">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{{ section.settings.products_eyebrow }}</p>
+            <h2>{{ section.settings.products_title }}</h2>
+          </div>
+          {% if section.settings.products_link_label != blank %}
+            <a href="{{ section.settings.products_link_url }}" class="link">{{ section.settings.products_link_label }}</a>
+          {% endif %}
+        </div>
+        <div class="product-grid">
+          {% for block in product_cards %}
+            <article class="product-card" {{ block.shopify_attributes }}>
+              {% if block.settings.tag != blank %}
+                <p class="pill">{{ block.settings.tag }}</p>
+              {% endif %}
+              {% if block.settings.image != blank %}
+                <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.image.alt | default: block.settings.title }}">
+              {% endif %}
+              <div>
+                <h3>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.meta }}</p>
+              </div>
+              <div class="card-actions">
+                <button type="button">{{ block.settings.secondary_label }}</button>
+                <a class="primary" href="{{ block.settings.primary_link }}">{{ block.settings.primary_label }}</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="fine palmonas-section" id="fine">
+      <div class="fine__content">
+        <p class="eyebrow">{{ section.settings.fine_eyebrow }}</p>
+        <h2>{{ section.settings.fine_title }}</h2>
+        <p>{{ section.settings.fine_description }}</p>
+        {% if fine_bullets.size > 0 %}
+          <ul>
+            {% for block in fine_bullets %}
+              <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% if section.settings.fine_cta_label != blank %}
+          <a class="btn primary" href="{{ section.settings.fine_cta_link }}">{{ section.settings.fine_cta_label }}</a>
+        {% endif %}
+      </div>
+      <div class="fine__visual">
+        {% if section.settings.fine_image != blank %}
+          <img src="{{ section.settings.fine_image | image_url: width: 1200 }}" alt="{{ section.settings.fine_image.alt | default: section.settings.fine_title }}">
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="curation palmonas-section" id="shraddha">
+      <div class="curation__image">
+        {% if section.settings.curation_image != blank %}
+          <img src="{{ section.settings.curation_image | image_url: width: 1200 }}" alt="{{ section.settings.curation_image.alt | default: section.settings.curation_title }}">
+        {% endif %}
+      </div>
+      <div class="curation__content">
+        <p class="eyebrow">{{ section.settings.curation_eyebrow }}</p>
+        <h2>{{ section.settings.curation_title }}</h2>
+        <p>{{ section.settings.curation_description }}</p>
+        {% if curation_bullets.size > 0 %}
+          <ul>
+            {% for block in curation_bullets %}
+              <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% if section.settings.curation_cta_label != blank %}
+          <a class="btn primary" href="{{ section.settings.curation_cta_link }}">{{ section.settings.curation_cta_label }}</a>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if journal_articles.size > 0 %}
+      <section class="journal palmonas-section" id="journal">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{{ section.settings.journal_eyebrow }}</p>
+            <h2>{{ section.settings.journal_title }}</h2>
+          </div>
+        </div>
+        <div class="journal-grid">
+          {% for block in journal_articles %}
+            <article {{ block.shopify_attributes }}>
+              <p class="pill">{{ block.settings.category }}</p>
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.excerpt }}</p>
+              {% if block.settings.link_label != blank %}
+                <a href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if gifting_services.size > 0 %}
+      <section class="gifting palmonas-section" id="gifting">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{{ section.settings.gifting_eyebrow }}</p>
+            <h2>{{ section.settings.gifting_title }}</h2>
+          </div>
+          {% if section.settings.gifting_cta_label != blank %}
+            <a class="btn ghost" href="{{ section.settings.gifting_cta_link }}">{{ section.settings.gifting_cta_label }}</a>
+          {% endif %}
+        </div>
+        <div class="gifting__content">
+          {% for block in gifting_services %}
+            <div {{ block.shopify_attributes }}>
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.copy }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="stores palmonas-section" id="about">
+      <div class="stores__content">
+        <p class="eyebrow">{{ section.settings.store_eyebrow }}</p>
+        <h2>{{ section.settings.store_title }}</h2>
+        <p>{{ section.settings.store_copy }}</p>
+        {% if section.settings.store_link_label != blank %}
+          <a class="link" href="{{ section.settings.store_link_url }}">{{ section.settings.store_link_label }}</a>
+        {% endif %}
+      </div>
+      <div class="stores__map">
+        {% if section.settings.store_image != blank %}
+          <img src="{{ section.settings.store_image | image_url: width: 1200 }}" alt="{{ section.settings.store_image.alt | default: section.settings.store_title }}">
+        {% endif %}
+        <div class="stores__meta">
+          <p>{{ section.settings.store_locations }}</p>
+          <span>{{ section.settings.store_trust }}</span>
+        </div>
+      </div>
+    </section>
+
+    {% if faq_items.size > 0 %}
+      <section class="faqs palmonas-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{{ section.settings.faq_eyebrow }}</p>
+            <h2>{{ section.settings.faq_title }}</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          {% for block in faq_items %}
+            <details {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.question }}</summary>
+              <p>{{ block.settings.answer }}</p>
+            </details>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="cta">
+      <div>
+        <p class="eyebrow">{{ section.settings.cta_eyebrow }}</p>
+        <h2>{{ section.settings.cta_title }}</h2>
+        <p>{{ section.settings.cta_copy }}</p>
+      </div>
+      {% if section.settings.cta_button_label != blank %}
+        <a class="btn primary" href="{{ section.settings.cta_button_link }}">{{ section.settings.cta_button_label }}</a>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      {% if section.settings.footer_policy_title != blank %}
+        <div>
+          <h4>{{ section.settings.footer_policy_title }}</h4>
+          {% if section.settings.footer_policy_links != blank %}
+            {% assign policy_links = section.settings.footer_policy_links | split: ',' %}
+            {% for link in policy_links %}
+              <a href="#">{{ link | strip }}</a>
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if section.settings.footer_help_title != blank %}
+        <div>
+          <h4>{{ section.settings.footer_help_title }}</h4>
+          {% if section.settings.footer_help_links != blank %}
+            {% assign help_links = section.settings.footer_help_links | split: ',' %}
+            {% for link in help_links %}
+              <a href="#">{{ link | strip }}</a>
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if section.settings.footer_about_title != blank %}
+        <div>
+          <h4>{{ section.settings.footer_about_title }}</h4>
+          {% if section.settings.footer_about_links != blank %}
+            {% assign about_links = section.settings.footer_about_links | split: ',' %}
+            {% for link in about_links %}
+              <a href="#">{{ link | strip }}</a>
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endif %}
+      <div>
+        <h4>{{ section.settings.footer_app_title }}</h4>
+        <p>{{ section.settings.footer_app_copy }}</p>
+        <div class="badge-row">
+          {% if section.settings.footer_app_badge_one != blank %}
+            <span>{{ section.settings.footer_app_badge_one }}</span>
+          {% endif %}
+          {% if section.settings.footer_app_badge_two != blank %}
+            <span>{{ section.settings.footer_app_badge_two }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <p class="footer__note">{{ section.settings.footer_note }}</p>
+  </footer>
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById('palmonas-home-{{ section.id }}');
+    if (!root) return;
+    const toggle = root.querySelector('[data-palmonas-nav-toggle]');
+    const nav = root.querySelector('[data-palmonas-nav]');
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('is-open');
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Palmonas landing",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "PALMONAS"
+    },
+    {
+      "type": "link_list",
+      "id": "header_menu",
+      "label": "Header navigation",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Hero eyebrow",
+      "default": "Buy Everyday Demi-Fine Jewellery"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero title",
+      "default": "Gold that moves with your daily glow."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Hero description",
+      "default": "Waterproof, tarnish-proof and hypoallergenic demi-fine pieces that live in your wardrobe—not in a locker. Curated for every story you live."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge_tag",
+      "label": "Hero badge tag",
+      "default": "New in"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge_title",
+      "label": "Hero badge title",
+      "default": "Emily in Paris Capsule"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge_copy",
+      "label": "Hero badge copy",
+      "default": "Statement layers for chic escapes"
+    },
+    {
+      "type": "text",
+      "id": "hero_primary_label",
+      "label": "Primary CTA label",
+      "default": "Shop top styles"
+    },
+    {
+      "type": "url",
+      "id": "hero_primary_link",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "hero_secondary_label",
+      "label": "Secondary CTA label",
+      "default": "Explore the journal"
+    },
+    {
+      "type": "url",
+      "id": "hero_secondary_link",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "products_eyebrow",
+      "label": "Top styles eyebrow",
+      "default": "Palmonas Top Styles"
+    },
+    {
+      "type": "text",
+      "id": "products_title",
+      "label": "Top styles title",
+      "default": "Pieces loved on repeat."
+    },
+    {
+      "type": "text",
+      "id": "products_link_label",
+      "label": "Top styles link label",
+      "default": "View all collections →"
+    },
+    {
+      "type": "url",
+      "id": "products_link_url",
+      "label": "Top styles link URL"
+    },
+    {
+      "type": "text",
+      "id": "fine_eyebrow",
+      "label": "Fine section eyebrow",
+      "default": "9KT Fine Gold Luxe"
+    },
+    {
+      "type": "text",
+      "id": "fine_title",
+      "label": "Fine section title",
+      "default": "Lab-grown brilliance, everyday ease."
+    },
+    {
+      "type": "textarea",
+      "id": "fine_description",
+      "label": "Fine section description",
+      "default": "Think heirloom-level glow with the freedom to wear it on coffee runs."
+    },
+    {
+      "type": "image_picker",
+      "id": "fine_image",
+      "label": "Fine section image"
+    },
+    {
+      "type": "text",
+      "id": "fine_cta_label",
+      "label": "Fine CTA label",
+      "default": "Shop the luxe edit"
+    },
+    {
+      "type": "url",
+      "id": "fine_cta_link",
+      "label": "Fine CTA link"
+    },
+    {
+      "type": "text",
+      "id": "curation_eyebrow",
+      "label": "Curation eyebrow",
+      "default": "From Shraddha, For You"
+    },
+    {
+      "type": "text",
+      "id": "curation_title",
+      "label": "Curation title",
+      "default": "The everyday capsule she swears by."
+    },
+    {
+      "type": "textarea",
+      "id": "curation_description",
+      "label": "Curation description",
+      "default": "From pared-back studs to stackable cuffs, curated looks that move all day."
+    },
+    {
+      "type": "image_picker",
+      "id": "curation_image",
+      "label": "Curation image"
+    },
+    {
+      "type": "text",
+      "id": "curation_cta_label",
+      "label": "Curation CTA label",
+      "default": "Shop Shraddha's edit"
+    },
+    {
+      "type": "url",
+      "id": "curation_cta_link",
+      "label": "Curation CTA link"
+    },
+    {
+      "type": "text",
+      "id": "journal_eyebrow",
+      "label": "Journal eyebrow",
+      "default": "Palmonas Journal"
+    },
+    {
+      "type": "text",
+      "id": "journal_title",
+      "label": "Journal title",
+      "default": "Stories, styling cues and gifting inspo."
+    },
+    {
+      "type": "text",
+      "id": "gifting_eyebrow",
+      "label": "Gifting eyebrow",
+      "default": "Gifting, Sorted"
+    },
+    {
+      "type": "text",
+      "id": "gifting_title",
+      "label": "Gifting title",
+      "default": "Jewellery that deserves its own love note."
+    },
+    {
+      "type": "text",
+      "id": "gifting_cta_label",
+      "label": "Gifting CTA label",
+      "default": "Build a gift box"
+    },
+    {
+      "type": "url",
+      "id": "gifting_cta_link",
+      "label": "Gifting CTA link"
+    },
+    {
+      "type": "text",
+      "id": "store_eyebrow",
+      "label": "Stores eyebrow",
+      "default": "Visit our stores"
+    },
+    {
+      "type": "text",
+      "id": "store_title",
+      "label": "Stores title",
+      "default": "The Palmonas story starts IRL."
+    },
+    {
+      "type": "textarea",
+      "id": "store_copy",
+      "label": "Stores copy",
+      "default": "Step into our demi-fine ateliers across major cities."
+    },
+    {
+      "type": "text",
+      "id": "store_link_label",
+      "label": "Stores link label",
+      "default": "Book an appointment →"
+    },
+    {
+      "type": "url",
+      "id": "store_link_url",
+      "label": "Stores link URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "store_image",
+      "label": "Stores image"
+    },
+    {
+      "type": "textarea",
+      "id": "store_locations",
+      "label": "Stores locations note",
+      "default": "Phoenix Palladium · UB City · Select Citywalk · Season's Mall"
+    },
+    {
+      "type": "text",
+      "id": "store_trust",
+      "label": "Stores trust badge",
+      "default": "Trusted by a 500K+ community"
+    },
+    {
+      "type": "text",
+      "id": "faq_eyebrow",
+      "label": "FAQ eyebrow",
+      "default": "FAQs"
+    },
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "FAQ title",
+      "default": "Your questions, our straight answers."
+    },
+    {
+      "type": "text",
+      "id": "cta_eyebrow",
+      "label": "CTA eyebrow",
+      "default": "Style that doesn't wait"
+    },
+    {
+      "type": "text",
+      "id": "cta_title",
+      "label": "CTA title",
+      "default": "Explore Palmonas Jewellery Today"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_copy",
+      "label": "CTA copy",
+      "default": "Join 500K+ glow-getters who wear demi-fine like second skin."
+    },
+    {
+      "type": "text",
+      "id": "cta_button_label",
+      "label": "CTA button label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_button_link",
+      "label": "CTA button link"
+    },
+    {
+      "type": "text",
+      "id": "footer_policy_title",
+      "label": "Footer policy column title",
+      "default": "Policy"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_policy_links",
+      "label": "Footer policy links (comma separated)",
+      "default": "Shipping & Returns, Warranty, Privacy"
+    },
+    {
+      "type": "text",
+      "id": "footer_help_title",
+      "label": "Footer help column title",
+      "default": "Help"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_help_links",
+      "label": "Footer help links (comma separated)",
+      "default": "Track Order, FAQs, Contact"
+    },
+    {
+      "type": "text",
+      "id": "footer_about_title",
+      "label": "Footer about column title",
+      "default": "About Us"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_about_links",
+      "label": "Footer about links (comma separated)",
+      "default": "Our Story, Store Locator, Careers"
+    },
+    {
+      "type": "text",
+      "id": "footer_app_title",
+      "label": "Footer app title",
+      "default": "Download the App"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_app_copy",
+      "label": "Footer app copy",
+      "default": "Shop faster and unlock app-only drops."
+    },
+    {
+      "type": "text",
+      "id": "footer_app_badge_one",
+      "label": "Footer badge one",
+      "default": " App Store"
+    },
+    {
+      "type": "text",
+      "id": "footer_app_badge_two",
+      "label": "Footer badge two",
+      "default": "▶ Play Store"
+    },
+    {
+      "type": "text",
+      "id": "footer_note",
+      "label": "Footer note",
+      "default": "© 2025 Palmonas · Built for everyday luxury"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Announcement text",
+          "default": "Freebie worth ₹1545 on prepaid orders above ₹2999"
+        }
+      ]
+    },
+    {
+      "type": "hero_stat",
+      "name": "Hero stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "5L+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "happy customers"
+        }
+      ]
+    },
+    {
+      "type": "marquee_item",
+      "name": "Marquee item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Waterproof demi-fine ·"
+        }
+      ]
+    },
+    {
+      "type": "product_card",
+      "name": "Product card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Pill text",
+          "default": "BUY 1 GET 1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product title",
+          "default": "Hearts All Over Bracelet"
+        },
+        {
+          "type": "textarea",
+          "id": "meta",
+          "label": "Product meta",
+          "default": "₹3,499 · 18K gold vermeil · adjustable"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product image"
+        },
+        {
+          "type": "text",
+          "id": "primary_label",
+          "label": "Primary action label",
+          "default": "Add to bag"
+        },
+        {
+          "type": "url",
+          "id": "primary_link",
+          "label": "Primary action link"
+        },
+        {
+          "type": "text",
+          "id": "secondary_label",
+          "label": "Secondary action label",
+          "default": "Wishlist"
+        }
+      ]
+    },
+    {
+      "type": "fine_bullet",
+      "name": "Fine bullet",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Bullet text",
+          "default": "9KT solid gold with BIS hallmark"
+        }
+      ]
+    },
+    {
+      "type": "curation_bullet",
+      "name": "Curation bullet",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Bullet text",
+          "default": "Lightweight silhouettes crafted for 14+ hour wear"
+        }
+      ]
+    },
+    {
+      "type": "journal_article",
+      "name": "Journal article",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category pill",
+          "default": "Gifting"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Anniversary gifts that feel like a love story."
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Excerpt",
+          "default": "Swap last-minute bouquets for demi-fine layers that speak forever."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Read the feature →"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    },
+    {
+      "type": "gifting_service",
+      "name": "Gifting service",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Gift concierge"
+        },
+        {
+          "type": "textarea",
+          "id": "copy",
+          "label": "Copy",
+          "default": "Pick a budget, we curate the pieces and handwrite your note."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Is Palmonas jewellery waterproof?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Yes! Every piece is coated with 18K thick micron plating and sealed with an anti-tarnish shield."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Palmonas landing",
+      "blocks": [
+        {
+          "type": "announcement"
+        },
+        {
+          "type": "announcement",
+          "settings": {
+            "text": "BUY 4 FOR ₹999 EACH | CODE: MEGA4"
+          }
+        },
+        {
+          "type": "announcement",
+          "settings": {
+            "text": "Year End Sale · Ships in 24 hours"
+          }
+        },
+        {
+          "type": "hero_stat"
+        },
+        {
+          "type": "hero_stat",
+          "settings": {
+            "value": "24h",
+            "label": "dispatch promise"
+          }
+        },
+        {
+          "type": "hero_stat",
+          "settings": {
+            "value": "18K",
+            "label": "thick plating"
+          }
+        },
+        {
+          "type": "marquee_item"
+        },
+        {
+          "type": "marquee_item",
+          "settings": {
+            "text": "Hypoallergenic ·"
+          }
+        },
+        {
+          "type": "marquee_item",
+          "settings": {
+            "text": "Free engravings ·"
+          }
+        },
+        {
+          "type": "product_card"
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "tag": "HOT DROP",
+            "title": "Athena Solitaire Hoops",
+            "meta": "₹4,199 · Lab-grown diamonds · set of 2",
+            "secondary_label": "Wishlist",
+            "primary_label": "Add to bag"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "tag": "CURATED BY SHRADDHA",
+            "title": "Round Solitaire Necklace",
+            "meta": "₹3,899 · 18K gold · tarnish proof",
+            "secondary_label": "Wishlist",
+            "primary_label": "Add to bag"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "tag": "EXTRA 25% OFF",
+            "title": "Cross-Over Twist Ring",
+            "meta": "₹2,299 · BIS hallmarked · size inclusive",
+            "secondary_label": "Wishlist",
+            "primary_label": "Add to bag"
+          }
+        },
+        {
+          "type": "fine_bullet"
+        },
+        {
+          "type": "fine_bullet",
+          "settings": {
+            "text": "Conflict-free lab-grown diamonds"
+          }
+        },
+        {
+          "type": "fine_bullet",
+          "settings": {
+            "text": "Free annual spa service for every piece"
+          }
+        },
+        {
+          "type": "curation_bullet"
+        },
+        {
+          "type": "curation_bullet",
+          "settings": {
+            "text": "Waterproof plating that survives monsoons & mascara tears"
+          }
+        },
+        {
+          "type": "curation_bullet",
+          "settings": {
+            "text": "Free engravings & custom lengths for a bespoke fit"
+          }
+        },
+        {
+          "type": "journal_article"
+        },
+        {
+          "type": "journal_article",
+          "settings": {
+            "category": "Styling",
+            "title": "The big fat shaadi energy with Palmonas.",
+            "excerpt": "Stack waterproof bangles, mangalsutras and charms without calling the bank.",
+            "link_label": "Read the edit →"
+          }
+        },
+        {
+          "type": "journal_article",
+          "settings": {
+            "category": "Gold 101",
+            "title": "Lab-grown diamonds, decoded.",
+            "excerpt": "Everything you wanted to know about clarity, carat and conscious sparkle.",
+            "link_label": "Go deeper →"
+          }
+        },
+        {
+          "type": "gifting_service"
+        },
+        {
+          "type": "gifting_service",
+          "settings": {
+            "title": "Same-day dispatch",
+            "copy": "Order before 3 PM and we ship it out with luxe gift wrap."
+          }
+        },
+        {
+          "type": "gifting_service",
+          "settings": {
+            "title": "Forever-friendly care",
+            "copy": "Free lifetime replating & repairs on registered purchases."
+          }
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What is demi-fine jewellery?",
+            "answer": "Demi-fine bridges fine and fashion jewellery using precious metals with accessible pricing—perfect for daily wear."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "Absolutely. We deliver to 50+ countries with prepaid duties for a zero-surprise unboxing experience."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
